@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuttle Pulse — Interactive Prototype</title>
+<style>
+:root{--navy:#12304a;--teal:#20a99d;--bg:#edf4f7;--ink:#183247;--muted:#718493;--line:#e2ebef;--white:#fff;--mint:#e2f6f1;--amber:#fff2d8;--red:#fde8e7}
+*{box-sizing:border-box}body{margin:0;background:#e8eff3;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px}.brand h1{font-size:20px;margin:0;color:var(--navy);letter-spacing:-.5px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:#dff4f0;color:#16877f;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}.side,.stage{background:#f5f9fb;border:1px solid #dce7ec;border-radius:22px;padding:20px}.side h3{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:#78909e;margin:4px 0 14px}.navbtn{width:100%;border:0;background:transparent;color:#506675;text-align:left;padding:13px 14px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;margin:3px 0}.navbtn.active{background:var(--navy);color:#fff;box-shadow:0 8px 18px #12304a22}.side .note{margin-top:22px;background:#eaf2f5;border-radius:14px;padding:13px;color:#657b89;font-size:12px;line-height:1.55}
+.stage{min-height:760px}.stagehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.stagehead h2{font-size:18px;margin:0;color:var(--navy)}.stagehead span{font-size:12px;color:var(--muted)}
+.phone{width:100%;max-width:430px;min-height:680px;margin:0 auto;background:var(--bg);border:1px solid #d7e3e9;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px #12304a18;position:relative;padding-bottom:76px}
+.appbar{height:68px;background:var(--navy);color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between}.appbrand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.2px}.appicon{width:32px;height:32px;border-radius:10px;background:#1d5268;display:grid;place-items:center;color:#7ce0d3}.appbar small{color:#c2d7e1;font-size:10px}
+.content{padding:20px 18px}.eyebrow{font-size:10px;color:#269b92;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.hello{font-size:23px;line-height:1.18;color:var(--navy);font-weight:850;margin:7px 0}.sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 17px}
+.card{background:#fff;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 4px 16px #12304a08;border:1px solid #edf2f4}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.label{font-size:10px;color:#8193a0;text-transform:uppercase;letter-spacing:1px;font-weight:800}.arrival{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 10px 20px #12304a20}.arrival .label{color:#9dc9d1}.eta{font-size:35px;letter-spacing:-1px;font-weight:900;margin:8px 0 2px}.arrival p{font-size:11px;color:#c8dce5;margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.status{font-size:11px;font-weight:900;padding:7px 10px;border-radius:30px}.low{background:var(--mint);color:#16877f}.filling{background:var(--amber);color:#9a690e}.crowded{background:var(--red);color:#b44a45}.unknown{background:#e9eef1;color:#657985}.metric{font-size:16px;font-weight:850;color:var(--navy);margin-top:6px}.muted{font-size:11px;color:var(--muted);line-height:1.5}.divider{height:1px;background:var(--line);margin:14px 0}
+.info{display:flex;gap:12px;align-items:center}.ico{width:38px;height:38px;flex:none;border-radius:12px;background:#e8f5f3;color:#168e86;display:grid;place-items:center;font-size:17px}.btn{width:100%;border:0;border-radius:13px;padding:14px 16px;background:var(--teal);color:#fff;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 7px 15px #20a99d30;margin-top:10px}.btn.secondary{background:#fff;color:var(--navy);border:1px solid #dce7ec;box-shadow:none}.btn.dark{background:var(--navy)}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:66px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center}.tab{border:0;background:none;color:#91a1aa;font-size:10px;font-weight:700;cursor:pointer}.tab b{display:block;font-size:18px;margin-bottom:3px}.tab.active{color:#15968d}
+.field{margin:12px 0}.field label{display:block;font-size:11px;color:#6f8390;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid #dce7ec;border-radius:11px;background:#fbfdfd;color:var(--ink);font-size:13px;outline:none}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{border:1px solid #dce7ec;background:#fff;padding:12px 5px;border-radius:12px;text-align:center;font-size:11px;font-weight:800;color:#5b7180;cursor:pointer}.choice.selected{border:2px solid var(--teal);background:#effaf8;color:#16877f}
+.notice{background:#fff8e9;border:1px solid #f5e5c4;color:#8a681d;border-radius:13px;padding:12px;font-size:11px;line-height:1.5;margin:13px 0}.success{background:#e6f6ef;color:#168064;border-radius:14px;padding:15px;text-align:center;font-size:12px;font-weight:800;margin:14px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{padding:14px}.side h3{margin-left:4px}.navbtn{width:auto;display:inline-block;margin:2px}.stage{padding:12px}.stagehead{padding:4px 4px 0}.top{align-items:flex-start}.pill{font-size:9px}.phone{min-height:690px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="brand"><div class="logo">↗</div><div><h1>Shuttle Pulse</h1><p>Waiting for the Shuttle · Project P05</p></div></div><div class="pill">INTERACTIVE PROTOTYPE · SAMPLE DATA</div></header>
+ <div class="layout">
+  <aside class="side"><h3>Prototype screens</h3>
+   <button class="navbtn active" data-screen="home">01 &nbsp; Student home</button>
+   <button class="navbtn" data-screen="details">02 &nbsp; Stop information</button>
+   <button class="navbtn" data-screen="unknown">03 &nbsp; Not confirmed</button>
+   <button class="navbtn" data-screen="dispatcher">04 &nbsp; Dispatcher update</button>
+   <button class="navbtn" data-screen="updated">05 &nbsp; Update published</button>
+   <div class="note"><b>Prototype boundary</b><br>This is a manual Prototype 0. Sample arrival windows and timestamps are illustrative, not live tracking. Drivers do not update the board while moving.</div>
+  </aside>
+  <main class="stage"><div class="stagehead"><h2 id="screenTitle">Student home</h2><span>Mobile screen · 390 × 844 concept</span></div>
+   <div class="phone">
+    <div class="appbar"><div class="appbrand"><div class="appicon">↗</div> SHUTTLE PULSE</div><small>STUDENT VIEW</small></div>
+    <div class="content" id="screenContent"></div>
+    <nav class="bottom"><button class="tab active" data-screen="home"><b>⌂</b>Home</button><button class="tab" data-screen="details"><b>◉</b>Stop</button><button class="tab" data-screen="unknown"><b>◷</b>Status</button><button class="tab" data-screen="dispatcher"><b>▤</b>Staff</button></nav>
+   </div>
+  </main>
+ </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let data={eta:"5–10 MIN",crowd:"FILLING",route:"Campus Loop",stop:"Main Academic Block",updated:"4:10 PM",source:"Dispatcher D01",delay:"No delay reported"};
+const titles={home:"Student home",details:"Stop information",unknown:"Arrival not confirmed",dispatcher:"Dispatcher update",updated:"Update published"};
+function crowdClass(v){return v.toLowerCase()}
+function render(screen){
+ document.querySelectorAll('.navbtn,.tab').forEach(b=>b.classList.toggle('active',b.dataset.screen===screen));
+ $('#screenTitle').textContent=titles[screen]||"Student home";
+ const c=$('#screenContent');
+ if(screen==='home') c.innerHTML=`
+  <div class="eyebrow">GOOD AFTERNOON</div><div class="hello">Your next shuttle,<br>at a glance.</div><p class="sub">Check the latest stop-side update before you join the queue.</p>
+  <div class="card"><div class="cardtop"><span class="label">YOUR STOP</span><span class="status low">● BOARD ACTIVE</span></div><div class="metric">${data.stop}</div><div class="muted">Campus · Peak-hour service</div></div>
+  <div class="arrival"><div class="label">NEXT SHUTTLE · ESTIMATED WINDOW</div><div class="eta">${data.eta}</div><p>Arrival interval may change with traffic, boarding and shuttle bunching.</p></div>
+  <div class="card"><div class="row"><div><div class="label">STOP CROWD LEVEL</div><div class="metric">${data.crowd}</div></div><span class="status ${crowdClass(data.crowd)}">● ${data.crowd}</span></div><div class="muted" style="margin-top:8px">${data.crowd==='LOW'?'Lightly occupied; waiting and boarding path is clear.':data.crowd==='FILLING'?'A queue is forming; keep the boarding lane clear.':'People are tightly grouped; stop is near practical capacity.'}</div></div>
+  <div class="card"><div class="info"><div class="ico">↻</div><div><div class="label">LAST UPDATED</div><div class="metric">${data.updated}</div><div class="muted">Verified sample update · ${data.source}</div></div></div></div>
+  <button class="btn" onclick="render('details')">View stop details →</button><button class="btn secondary" onclick="render('unknown')">If arrival cannot be confirmed</button>
+  <p class="muted" style="text-align:center;margin-top:14px">Sample display only · Confirm information at the stop</p>`;
+ if(screen==='details') c.innerHTML=`
+  <div class="eyebrow">STOP DETAILS</div><div class="hello">Know before<br>you board.</div><p class="sub">The latest information for this campus shuttle stop.</p>
+  <div class="card"><div class="label">STOP NAME</div><div class="metric">${data.stop}</div><div class="divider"></div><div class="label">ROUTE / DESTINATION</div><div class="metric">${data.route}</div><div class="divider"></div><div class="label">NEXT SHUTTLE</div><div class="metric">${data.eta}</div></div>
+  <div class="card"><div class="row"><b style="font-size:13px">Crowd guidance</b><span class="status ${crowdClass(data.crowd)}">${data.crowd}</span></div><p class="muted">LOW: space available. FILLING: queue forming, keep the lane clear. CROWDED: tightly grouped or boarding path obstructed.</p></div>
+  <div class="notice">Arrival windows are estimates, not exact countdowns. Traffic, boarding and shuttle bunching can change arrival intervals.</div>
+  <div class="card"><div class="label">UPDATE FRESHNESS</div><div class="metric">${data.updated}</div><div class="muted">Last checked by ${data.source}</div></div><button class="btn" onclick="render('home')">← Back to home</button>`;
+ if(screen==='unknown') c.innerHTML=`
+  <div style="text-align:center;padding:24px 8px 8px"><div style="width:76px;height:76px;border-radius:50%;background:#e8eef1;color:#6f8490;display:grid;place-items:center;font-size:34px;margin:0 auto 18px">?</div><div class="eyebrow">STATUS UNAVAILABLE</div><div class="hello">Arrival not<br>confirmed</div><p class="sub">We don't have a reliable update for the next shuttle right now.</p></div>
+  <div class="card"><div class="label">NEXT SHUTTLE</div><div class="eta" style="color:var(--navy);font-size:27px">NOT CONFIRMED</div><p class="muted">No arrival window is shown until an authorised observer or dispatcher can verify it.</p></div>
+  <div class="card"><div class="label">LAST VERIFIED UPDATE</div><div class="metric">${data.updated}</div><div class="muted">This timestamp may be stale. Please do not treat the previous estimate as current.</div></div>
+  <div class="notice">Please check the stop information board or ask the transport desk for the latest verified information.</div>
+  <button class="btn" onclick="render('home')">Back to shuttle board</button>`;
+ if(screen==='dispatcher') c.innerHTML=`
+  <div class="eyebrow">AUTHORISED STAFF ONLY</div><div class="hello">Update the<br>shuttle board.</div><p class="sub">Enter information only after a verified event or check. Never update while driving.</p>
+  <div class="card">
+   <div class="field"><label>STOP</label><input value="${data.stop}" id="fStop"></div>
+   <div class="field"><label>ROUTE / DESTINATION</label><input value="${data.route}" id="fRoute"></div>
+   <div class="field"><label>ARRIVAL WINDOW</label><select id="fEta"><option>5–10 MIN</option><option>10–15 MIN</option><option>ARRIVING</option><option>NOT CONFIRMED</option></select></div>
+   <div class="field"><label>CROWD LEVEL</label><div class="choices"><button class="choice" data-crowd="LOW">LOW</button><button class="choice selected" data-crowd="FILLING">FILLING</button><button class="choice" data-crowd="CROWDED">CROWDED</button></div></div>
+   <div class="field"><label>VERIFIED UPDATE TIME</label><input id="fTime" value="4:10 PM"></div>
+   <div class="field"><label>UPDATE SOURCE</label><select id="fSource"><option>Dispatcher D01</option><option>Observer O01</option></select></div>
+   <button class="btn" onclick="publish()">Publish board update →</button>
+  </div>
+  <p class="muted">Manual update workflow · Demonstration only; no database or live shuttle feed is connected.</p>`;
+ if(screen==='updated') c.innerHTML=`
+  <div style="text-align:center;padding:30px 8px 10px"><div style="width:76px;height:76px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:34px;margin:0 auto 18px">✓</div><div class="eyebrow">UPDATE PUBLISHED</div><div class="hello">Board updated!</div><p class="sub">The sample status is now reflected in the student view.</p></div>
+  <div class="card"><div class="label">PUBLISHED ARRIVAL WINDOW</div><div class="metric">${data.eta}</div><div class="divider"></div><div class="row"><span class="label">CROWD LEVEL</span><span class="status ${crowdClass(data.crowd)}">${data.crowd}</span></div><div class="divider"></div><div class="label">LAST UPDATED</div><div class="metric">${data.updated}</div><div class="muted">Source: ${data.source}</div></div>
+  <button class="btn" onclick="render('home')">View student board →</button><button class="btn secondary" onclick="render('dispatcher')">Make another update</button>`;
+}
+function publish(){
+ data.stop=$('#fStop').value||data.stop;data.route=$('#fRoute').value||data.route;data.eta=$('#fEta').value;data.updated=$('#fTime').value||'Time not entered';data.source=$('#fSource').value;
+ const selected=document.querySelector('.choice.selected');if(selected)data.crowd=selected.dataset.crowd;
+ render('updated');
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-screen]');if(s)render(s.dataset.screen);
+ const ch=e.target.closest('[data-crowd]');if(ch){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));ch.classList.add('selected')}
+});
+render('home');
+</script>
+</body></html>
